@@ -105,15 +105,15 @@
   .gp-duel-gap b { font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 900; color: #FF3B30; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(255,42,42,.45); }
   /* heartbeat glow behind the gap number */
   .gp-duel-gap { position: relative; isolation: isolate; }
-  .gp-duel-gap::before { content: ""; position: absolute; left: 50%; top: 42%; width: clamp(4.5rem, 14vw, 7.5rem); aspect-ratio: 1; border-radius: 50%;
-    transform: translate(-50%, -50%) scale(.85); background: radial-gradient(circle, rgba(255,42,42,.6) 0%, rgba(255,42,42,.22) 45%, rgba(255,42,42,0) 70%);
-    z-index: -1; pointer-events: none; animation: gp-heart 1.3s ease-in-out infinite; }
+  .gp-duel-gap::before { content: ""; position: absolute; left: 50%; top: 42%; width: clamp(5rem, 15vw, 8rem); aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(.9); background: radial-gradient(circle, rgba(255,42,42,.32) 0%, rgba(255,42,42,.12) 40%, rgba(255,42,42,0) 68%);
+    filter: blur(6px); z-index: -1; pointer-events: none; animation: gp-heart 2.2s cubic-bezier(.45,.05,.35,1) infinite; }
   @keyframes gp-heart {
-    0%   { transform: translate(-50%, -50%) scale(.85); opacity: .45; }
-    12%  { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
-    24%  { transform: translate(-50%, -50%) scale(.92); opacity: .6; }
-    36%  { transform: translate(-50%, -50%) scale(1.05); opacity: .9; }
-    60%, 100% { transform: translate(-50%, -50%) scale(.85); opacity: .45; }
+    0%   { transform: translate(-50%, -50%) scale(.9);  opacity: .55; }
+    14%  { transform: translate(-50%, -50%) scale(1.04); opacity: .95; }
+    26%  { transform: translate(-50%, -50%) scale(.96); opacity: .7; }
+    38%  { transform: translate(-50%, -50%) scale(1.02); opacity: .85; }
+    70%, 100% { transform: translate(-50%, -50%) scale(.9); opacity: .55; }
   }
   @media (prefers-reduced-motion: reduce) { .gp-duel-gap::before { animation: none; opacity: .7; } }
   .gp-duel-gap span { font-size: var(--cds-font-size-caption); letter-spacing: .18em; text-transform: uppercase; color: var(--gp-ink-muted); }
