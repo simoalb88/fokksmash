@@ -32,6 +32,7 @@
     padding-block: max(16px, env(safe-area-inset-top, 0px)) 32px; }
   /* public copy: paid dots stay, the buy-ins drawer does not */
   .gp-buyins { display: none !important; }
+  .gp-paid.no { display: none !important; }
 </style>
 <script>
   // Stand-in for the dashboard runtime: baked-in data and immediate drawing.
@@ -291,7 +292,7 @@
         <tbody data-draw="tower-body"></tbody>
       </table>
     </div>
-    <p class="gp-note"><span class="gp-paid" aria-hidden="true"></span> buy-in received · <span class="gp-paid no" aria-hidden="true"></span> buy-in unconfirmed</p>
+    <p class="gp-note"><span class="gp-paid" aria-hidden="true"></span> buy-in received</p>
   </section>
 
   <section id="awards">
