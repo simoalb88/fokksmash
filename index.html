@@ -103,6 +103,19 @@
   .gp-duel-pts { font-variant-numeric: tabular-nums; font-weight: 600; }
   .gp-duel-gap { display: grid; justify-items: center; gap: 2px; }
   .gp-duel-gap b { font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 900; color: #FF3B30; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(255,42,42,.45); }
+  /* heartbeat glow behind the gap number */
+  .gp-duel-gap { position: relative; isolation: isolate; }
+  .gp-duel-gap::before { content: ""; position: absolute; left: 50%; top: 42%; width: clamp(4.5rem, 14vw, 7.5rem); aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(.85); background: radial-gradient(circle, rgba(255,42,42,.6) 0%, rgba(255,42,42,.22) 45%, rgba(255,42,42,0) 70%);
+    z-index: -1; pointer-events: none; animation: gp-heart 1.3s ease-in-out infinite; }
+  @keyframes gp-heart {
+    0%   { transform: translate(-50%, -50%) scale(.85); opacity: .45; }
+    12%  { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    24%  { transform: translate(-50%, -50%) scale(.92); opacity: .6; }
+    36%  { transform: translate(-50%, -50%) scale(1.05); opacity: .9; }
+    60%, 100% { transform: translate(-50%, -50%) scale(.85); opacity: .45; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gp-duel-gap::before { animation: none; opacity: .7; } }
   .gp-duel-gap span { font-size: var(--cds-font-size-caption); letter-spacing: .18em; text-transform: uppercase; color: var(--gp-ink-muted); }
   .gp-duel-note { grid-column: 1 / -1; color: var(--gp-ink-muted); font-size: var(--cds-font-size-caption); border-top: 1px dashed var(--gp-ink-line); padding-top: var(--cds-pad-sm); }
   .gp-duel-note b { color: var(--gp-ink-text); }
