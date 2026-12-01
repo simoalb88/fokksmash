@@ -7,34 +7,31 @@
 <meta name="description" content="F1 Fantasy 2026 league standings, prize race and countdown to the finale.">
 <meta property="og:title" content="Don't Fokk Smash My Door">
 <meta property="og:description" content="F1 Fantasy 2026: standings, title fight and prize race.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <style>
-  /* Design tokens the Claude dashboard runtime normally supplies */
+  /* Design tokens, values read from the Claude dashboard stylesheet (light and dark) */
   :root {
-    --font-anthropic-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --cds-font-size-caption: .8rem; --cds-font-size-body: 1rem; --cds-font-size-heading: 1.25rem; --cds-font-size-title: 1.6rem;
+    --font-anthropic-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --cds-font-size-caption: .75rem; --cds-font-size-body: .875rem; --cds-font-size-heading: .9375rem; --cds-font-size-title: 1.375rem;
     --cds-font-weight-medium: 500;
-    --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-pad-xl: 24px;
-    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-gap-xl: 32px;
-    --cds-radius: 8px; --cds-ease-out: cubic-bezier(.2,.8,.2,1);
-    --color-bg: #F4F5F8; --color-fg: #14161B; --color-fg-muted: #5D6472; --color-panel: #FFFFFF; --color-border-line: #E1E4EA;
-    --color-ok: #13985A; --color-bad: #D93025; --cds-text-secondary: #5D6472;
-    --cds-chart-axis: #A3A9B5; --cds-chart-grid: #E8EBEF; --cds-chart-reference: #8A919E; --cds-chart-muted: #C9CED6;
+    --cds-pad-xs: .375rem; --cds-pad-sm: .5rem; --cds-pad-md: .75rem; --cds-pad-lg: 1rem; --cds-pad-xl: 1.5rem;
+    --cds-gap-xs: .5rem; --cds-gap-sm: .75rem; --cds-gap-md: 1rem; --cds-gap-lg: 1.75rem; --cds-gap-xl: 2.5rem;
+    --cds-radius: .5rem; --cds-ease-out: cubic-bezier(.165, .84, .44, 1);
+    --color-bg: #f9f9f9; --color-fg: #000000e6; --color-fg-muted: #00000077; --color-panel: #fff; --color-border-line: #00000014;
+    --color-ok: #006c10; --color-bad: #a42528; --cds-text-secondary: #00000099;
+    --cds-chart-axis: #c2c2c2; --cds-chart-grid: rgba(11,11,11,.10); --cds-chart-reference: #878787; --cds-chart-muted: #c2c2c2;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-bg: #0E1014; --color-fg: #EEF0F4; --color-fg-muted: #9AA1AE; --color-panel: #171A20; --color-border-line: #2A2E37;
-      --color-ok: #2FD283; --color-bad: #FF5A4E; --cds-text-secondary: #9AA1AE;
-      --cds-chart-axis: #4A505C; --cds-chart-grid: #23272F; --cds-chart-reference: #6B7280; --cds-chart-muted: #3B414C;
+      --color-bg: #0b0b0b; --color-fg: #ffffffed; --color-fg-muted: #ffffff66; --color-panel: #1f1f1f; --color-border-line: #ffffff0a;
+      --color-ok: #53c556; --color-bad: #fa8080; --cds-text-secondary: #ffffff91;
+      --cds-chart-axis: #383838; --cds-chart-grid: rgba(255,255,255,.10); --cds-chart-reference: #959595; --cds-chart-muted: #5e5e5e;
       color-scheme: dark;
     }
   }
   html, body { margin: 0; }
-  body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 15px;
+  body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: .875rem; line-height: 1.5; -webkit-font-smoothing: antialiased;
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
     padding-block: max(16px, env(safe-area-inset-top, 0px)) 32px; }
   /* public copy: paid dots stay, the buy-ins drawer does not */
