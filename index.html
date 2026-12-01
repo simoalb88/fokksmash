@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0b">
 <title>Don't Fokk Smash My Door</title>
 <meta name="description" content="F1 Fantasy 2026 league standings, prize race and countdown to the finale.">
 <meta property="og:title" content="Don't Fokk Smash My Door">
 <meta property="og:description" content="F1 Fantasy 2026: standings, title fight and prize race.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <style>
-  /* Design tokens, values read from the Claude dashboard stylesheet (light and dark) */
+  /* Design tokens, values read from the Claude dashboard stylesheet (dark only) */
   :root {
     --font-anthropic-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --cds-font-size-caption: .75rem; --cds-font-size-body: .875rem; --cds-font-size-heading: .9375rem; --cds-font-size-title: 1.375rem;
@@ -17,19 +19,13 @@
     --cds-pad-xs: .375rem; --cds-pad-sm: .5rem; --cds-pad-md: .75rem; --cds-pad-lg: 1rem; --cds-pad-xl: 1.5rem;
     --cds-gap-xs: .5rem; --cds-gap-sm: .75rem; --cds-gap-md: 1rem; --cds-gap-lg: 1.75rem; --cds-gap-xl: 2.5rem;
     --cds-radius: .5rem; --cds-ease-out: cubic-bezier(.165, .84, .44, 1);
-    --color-bg: #f9f9f9; --color-fg: #000000e6; --color-fg-muted: #00000077; --color-panel: #fff; --color-border-line: #00000014;
-    --color-ok: #006c10; --color-bad: #a42528; --cds-text-secondary: #00000099;
-    --cds-chart-axis: #c2c2c2; --cds-chart-grid: rgba(11,11,11,.10); --cds-chart-reference: #878787; --cds-chart-muted: #c2c2c2;
-    color-scheme: light;
+    --color-bg: #0b0b0b; --color-fg: #ffffffed; --color-fg-muted: #ffffff66; --color-panel: #1f1f1f; --color-border-line: #ffffff0a;
+    --color-ok: #53c556; --color-bad: #fa8080; --cds-text-secondary: #ffffff91;
+    --cds-chart-axis: #383838; --cds-chart-grid: rgba(255,255,255,.10); --cds-chart-reference: #959595; --cds-chart-muted: #5e5e5e;
+    color-scheme: dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #0b0b0b; --color-fg: #ffffffed; --color-fg-muted: #ffffff66; --color-panel: #1f1f1f; --color-border-line: #ffffff0a;
-      --color-ok: #53c556; --color-bad: #fa8080; --cds-text-secondary: #ffffff91;
-      --cds-chart-axis: #383838; --cds-chart-grid: rgba(255,255,255,.10); --cds-chart-reference: #959595; --cds-chart-muted: #5e5e5e;
-      color-scheme: dark;
-    }
-  }
+  /* dark only: chart line colors always use the bright set */
+  html body .gp { --race-1: #F6C343; --race-2: #CBD1DB; --race-3: #D48B4E; --race-4: #34D9E8; --race-5: #B455FF; --race-6: #22E38A; --race-me: #FF2A2A; }
   html, body { margin: 0; }
   body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: .875rem; line-height: 1.5; -webkit-font-smoothing: antialiased;
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
