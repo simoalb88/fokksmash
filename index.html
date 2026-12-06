@@ -502,7 +502,7 @@
         tr.append(gc); }
       const g = Number(s.positions_gained);
       { const mv = (n) => n > 0 ? `▲ ${n}` : n < 0 ? `▼ ${-n}` : '–';
-        const gp = s.positions_gained_proj != null ? Number(s.positions_gained_proj) : g;
+        const gp = g;   // places since break: unchanged until the final scores are in
         const mc = el('td', 'num gp-move' + (gp > 0 ? ' up' : gp < 0 ? ' down' : ''));
         if (gp !== g) mc.append(el('s', 'gp-old', mv(g)), el('span', 'gp-mv-in gp-proj', mv(gp)));
         else mc.append(el('span', 'gp-mv-in', mv(g)));
