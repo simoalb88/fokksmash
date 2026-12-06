@@ -85,6 +85,7 @@
   .gp-round { height: 10px; border-radius: 2px; background: var(--gp-ink-line); }
   .gp-round.done { background: var(--gp-ink-muted); }
   .gp-round.last { background: var(--gp-red); }
+  .gp-round.proj { background: #34D9E8; box-shadow: 0 0 8px rgba(52,217,232,.5); }
   .gp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--cds-gap-md); padding: var(--cds-pad-md) var(--cds-pad-xl) var(--cds-pad-lg); border-top: 1px solid var(--gp-ink-line); }
   .gp-fact { display: grid; gap: 2px; }
   .gp-fact-v { font-size: calc(var(--cds-font-size-title) * 1.15); font-weight: 800; font-style: italic; font-variant-numeric: tabular-nums; line-height: 1.1; }
@@ -297,7 +298,6 @@
       <div class="gp-rounds" data-draw="rounds" data-source="summary" aria-label="Rounds completed"></div>
     </div>
     <div class="gp-clock" aria-live="off">
-      <span class="gp-clock-l" id="clock-label">Team lock · Abu Dhabi qualifying · Sat 5 Dec 14:00 UTC</span>
       <div class="gp-clock-d" id="clock"></div>
     </div>
   </header>
@@ -309,7 +309,6 @@
 
   <section id="tower">
     <div class="gp-section-head"><h2>Timing tower</h2></div>
-    <p class="gp-projnote" data-draw="projnote" data-source="summary"></p>
     <div class="gp-tower-wrap">
       <table class="gp-tower" data-source="standings" data-row-key="name">
         <thead><tr>
@@ -366,7 +365,7 @@
     const r = one(src);
     node.textContent = r && r[field] !== null && r[field] !== undefined ? (f ? f(r[field]) : String(r[field])) : '—';
   });
-  simple('lastrace', 'summary', 'last_race');
+  dash.draw('lastrace', (node) => { const s = one('summary'); node.textContent = s ? String(Number(s.last_race) + (s.proj_label ? 1 : 0)) : '—'; });
   simple('updated', 'summary', 'pulled_at', (v) => d3.utcFormat('%b %-d, %Y')(new Date(v)));
   simple('paidcount', 'summary', 'paid');
   simple('entrants2', 'summary', 'entrants');
@@ -420,8 +419,9 @@
     node.replaceChildren();
     if (!s) return;
     const total = Number(s.last_race) + Number(s.races_left);
+    const last = Number(s.last_race), proj = !!s.proj_label;   // projected round shows as done, in the projection blue
     for (let i = 1; i <= total; i++) {
-      const c = el('span', 'gp-round' + (i < s.last_race ? ' done' : i === Number(s.last_race) ? ' done last' : ''));
+      const c = el('span', 'gp-round' + (i < last ? ' done' : i === last ? (proj ? ' done' : ' done last') : (proj && i === last + 1 ? ' done proj' : '')));
       c.title = `Round ${i}`;
       node.append(c);
     }
