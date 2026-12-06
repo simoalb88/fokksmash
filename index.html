@@ -403,14 +403,10 @@
     const tick = () => {
       const now = Date.now();
       box.replaceChildren();
-      box.classList.toggle('one', now >= START);
-      if (now >= END) { lbl.textContent = 'Season complete'; box.append(cell('FIN', 'Abu Dhabi')); return false; }
-      if (now >= RACE) { lbl.textContent = 'Abu Dhabi Grand Prix'; box.append(cell('LIVE', 'race on')); return true; }
-      if (now >= LOCK) { lbl.textContent = 'Teams locked · race Sun 6 Dec 13:00 UTC'; box.append(cell('LOCKED', 'teams')); return true; }
-      const ms = START - now;
+      const ms = Math.max(0, START - now);   // after team lock the clock simply rests at zero
       [[Math.floor(ms / 864e5), 'days'], [Math.floor(ms / 36e5) % 24, 'hrs'], [Math.floor(ms / 6e4) % 60, 'min'], [Math.floor(ms / 1e3) % 60, 'sec']]
         .forEach(([v, l]) => box.append(cell(String(v).padStart(2, '0'), l)));
-      return true;
+      return ms > 0;
     };
     if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
   })();
